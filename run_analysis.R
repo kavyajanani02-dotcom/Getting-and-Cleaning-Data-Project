@@ -9,8 +9,12 @@ url      <- "https://d396qusza40orc.cloudfront.net/getdata%2Fprojectfiles%2FUCI%
 zip_file <- "UCI_HAR_Dataset.zip"
 data_dir <- "UCI HAR Dataset"
 
-if (!file.exists(zip_file)) download.file(url, zip_file, mode = "wb")
-if (!file.exists(data_dir)) unzip(zip_file)
+if (file.exists("features.txt")) {
+  data_dir <- "."
+} else if (!file.exists(data_dir)) {
+  if (!file.exists(zip_file)) download.file(url, zip_file, mode = "wb")
+  unzip(zip_file)
+}
 
 ## ---- Read the shared lookup files ----
 features   <- read.table(file.path(data_dir, "features.txt"),
