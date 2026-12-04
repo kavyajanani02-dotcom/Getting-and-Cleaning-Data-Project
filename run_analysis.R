@@ -15,6 +15,10 @@ if (file.exists("features.txt")) {
   if (!file.exists(zip_file)) download.file(url, zip_file, mode = "wb")
   unzip(zip_file)
 }
+} else if (!file.exists(data_dir)) {
+  if (!file.exists(zip_file)) download.file(url, zip_file, mode = "wb")
+  unzip(zip_file)
+}
 
 ## ---- Read the shared lookup files ----
 features   <- read.table(file.path(data_dir, "features.txt"),
